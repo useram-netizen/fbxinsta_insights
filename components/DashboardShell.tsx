@@ -5,8 +5,9 @@ import { useState } from "react";
 import InstagramDashboard from "@/components/InstagramDashboard";
 import FacebookDashboard from "@/components/FacebookDashboard";
 import YouTubeDashboard from "@/components/YouTubeDashboard";
+import LinkedInDashboard from "@/components/LinkedInDashboard";
 
-type Platform = "instagram" | "facebook" | "youtube";
+type Platform = "instagram" | "facebook" | "youtube" | "linkedin";
 
 const PLATFORMS: {
   id: Platform;
@@ -44,6 +45,15 @@ const PLATFORMS: {
     activeGlow: "shadow-[0_0_24px_rgba(255,0,0,0.28)]",
     activeBg: "bg-gradient-to-br from-[#FF0000]/20 to-[#FF4E45]/10",
   },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    sub: "Supabase",
+    icon: "/icons/linkedin-3d.jpg",
+    activeBorder: "border-sky-400/50",
+    activeGlow: "shadow-[0_0_24px_rgba(10,102,194,0.34)]",
+    activeBg: "bg-gradient-to-br from-[#0A66C2]/25 to-[#38BDF8]/10",
+  },
 ];
 
 export default function DashboardShell() {
@@ -54,7 +64,7 @@ export default function DashboardShell() {
       {/* Dedicated Top Platform Dock */}
       <div className="relative z-10 mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-6">
         <nav className="flex flex-col gap-2.5 rounded-2xl border border-white/[0.08] bg-[#101014]/90 p-2.5 backdrop-blur-xl sm:flex-row sm:items-stretch">
-          <div className="grid flex-1 grid-cols-3 gap-2 rounded-xl bg-black/50 p-1">
+          <div className="grid flex-1 grid-cols-2 gap-2 rounded-xl bg-black/50 p-1 sm:grid-cols-4">
             {PLATFORMS.map((p) => {
               const isActive = platform === p.id;
               return (
@@ -104,6 +114,8 @@ export default function DashboardShell() {
         <FacebookDashboard />
       ) : platform === "youtube" ? (
         <YouTubeDashboard />
+      ) : platform === "linkedin" ? (
+        <LinkedInDashboard />
       ) : (
         <InstagramDashboard />
       )}

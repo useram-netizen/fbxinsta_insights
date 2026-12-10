@@ -85,3 +85,67 @@ create policy "Allow all for fb_posts" on public.fb_posts for all using (true) w
 
 drop policy if exists "Allow all for fb_extension_snapshots" on public.fb_extension_snapshots;
 create policy "Allow all for fb_extension_snapshots" on public.fb_extension_snapshots for all using (true) with check (true);
+
+-- ==========================================
+-- LinkedIn Analytics Tables
+-- ==========================================
+
+create table if not exists public.li_snapshots (
+  account_id text primary key references public.accounts(id) on delete cascade,
+  date_range_label text,
+  start_date date,
+  end_date date,
+  total_impressions integer not null default 0,
+  members_reached integer not null default 0,
+  total_followers integer not null default 0,
+  followers_as_of date,
+  audience_demographics jsonb,
+  content_demographics jsonb,
+  top_posts_by_engagements jsonb,
+  top_posts_by_impressions jsonb,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.li_daily_metrics (
+  account_id text not null references public.accounts(id) on delete cascade,
+  date date not null,
+  impressions integer not null default 0,
+  engagements integer not null default 0,
+  new_followers integer not null default 0,
+  updated_at timestamptz not null default now(),
+  primary key (account_id, date)
+);
+
+create table if not exists public.li_posts (
+  account_id text not null references public.accounts(id) on delete cascade,
+  post_url text not null,
+  publish_date date,
+  post_type text,
+  impressions integer not null default 0,
+  in_network_pct numeric(6, 2) not null default 0,
+  out_of_network_pct numeric(6, 2) not null default 0,
+  members_reached integer not null default 0,
+  followers_gained integer not null default 0,
+  profile_viewers integer not null default 0,
+  reactions integer not null default 0,
+  comments integer not null default 0,
+  reposts integer not null default 0,
+  saves integer not null default 0,
+  sends integer not null default 0,
+  custom_button_engagements integer not null default 0,
+  updated_at timestamptz not null default now(),
+  primary key (account_id, post_url)
+);
+
+alter table public.li_snapshots enable row level security;
+alter table public.li_daily_metrics enable row level security;
+alter table public.li_posts enable row level security;
+
+drop policy if exists "Allow all for li_snapshots" on public.li_snapshots;
+create policy "Allow all for li_snapshots" on public.li_snapshots for all using (true) with check (true);
+
+drop policy if exists "Allow all for li_daily_metrics" on public.li_daily_metrics;
+create policy "Allow all for li_daily_metrics" on public.li_daily_metrics for all using (true) with check (true);
+
+drop policy if exists "Allow all for li_posts" on public.li_posts;
+create policy "Allow all for li_posts" on public.li_posts for all using (true) with check (true);
