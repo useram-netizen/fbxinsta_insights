@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import InstagramDashboard from "@/components/InstagramDashboard";
 import FacebookDashboard from "@/components/FacebookDashboard";
+import YouTubeDashboard from "@/components/YouTubeDashboard";
 
-type Platform = "instagram" | "facebook";
+type Platform = "instagram" | "facebook" | "youtube";
 
 export default function DashboardShell() {
   const [platform, setPlatform] = useState<Platform>("instagram");
@@ -35,6 +36,17 @@ export default function DashboardShell() {
         >
           Facebook
         </button>
+        <button
+          type="button"
+          onClick={() => setPlatform("youtube")}
+          className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${
+            platform === "youtube"
+              ? "bg-gradient-to-r from-[#FF0000] to-[#FF4E45] text-white shadow-sm"
+              : "text-neutral-400 hover:text-white"
+          }`}
+        >
+          YouTube
+        </button>
       </div>
 
       <Link
@@ -48,6 +60,10 @@ export default function DashboardShell() {
 
   if (platform === "facebook") {
     return <FacebookDashboard platformSwitcher={switcher} />;
+  }
+
+  if (platform === "youtube") {
+    return <YouTubeDashboard platformSwitcher={switcher} />;
   }
 
   return <InstagramDashboard platformSwitcher={switcher} />;

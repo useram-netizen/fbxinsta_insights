@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import type { GhlSocialAccount, GhlStatisticsResults } from "@/lib/ghl";
+import type { GhlPostItem, GhlSocialAccount, GhlStatisticsResults } from "@/lib/ghl";
 
 interface ApiResponse {
   ok: boolean;
@@ -13,6 +13,7 @@ interface ApiResponse {
   range: { startDate: string; endDate: string };
   prevRange: { startDate: string; endDate: string };
   stats: GhlStatisticsResults;
+  posts?: GhlPostItem[];
 }
 
 type MetricKey = "impressions" | "followers" | "likes" | "comments" | "posts";
@@ -1174,6 +1175,88 @@ export default function InstagramDashboard({
                   </div>
                 )}
               </div>
+            </section>
+
+            {/* Per-Post Performance Table */}
+            <section className="rounded-2xl border border-white/[0.08] bg-[#101014] p-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-sm font-semibold text-white">
+                    Published Posts Performance
+                  </h2>
+                  <p className="text-xs text-neutral-400">
+                    Per-post interactions from GoHighLevel Social Planner ({data?.posts?.length || 0} posts)
+                  </p>
+                </div>
+              </div>
+
+              {!data?.posts?.length ? (
+                <p className="mt-4 text-xs text-neutral-500">
+                  No published Instagram posts found in this date range.
+                </p>
+              ) : (
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-white/[0.08] text-[11px] text-neutral-500">
+                        <th className="pb-2.5 font-medium">Post</th>
+                        <th className="pb-2.5 font-medium">Published</th>
+                        <th className="pb-2.5 text-right font-medium">Likes</th>
+                        <th className="pb-2.5 text-right font-medium">Comments</th>
+                        <th className="pb-2.5 text-right font-medium">Shares</th>
+                        <th className="pb-2.5 text-right font-medium">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/[0.05] tabular-nums">
+                      {data.posts.map((post) => (
+                        <tr key={post.id} className="hover:bg-white/[0.02]">
+                          <td className="max-w-md py-3 pr-4">
+                            <div className="flex items-center gap-3">
+                              {post.thumbnailUrl && (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={post.thumbnailUrl}
+                                  alt=""
+                                  className="h-9 w-9 shrink-0 rounded-lg object-cover border border-white/10"
+                                />
+                              )}
+                              {post.previewLink ? (
+                                <a
+                                  href={post.previewLink}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="line-clamp-2 font-medium text-neutral-200 hover:text-pink-400"
+                                >
+                                  {post.summary}
+                                </a>
+                              ) : (
+                                <span className="line-clamp-2 font-medium text-neutral-200">
+                                  {post.summary}
+                                </span>
+                              )}
+                            </div>
+                          </td>
+                          <td className="py-3 pr-3 whitespace-nowrap text-neutral-400">
+                            {formatDateShort(post.publishedAt)}
+                          </td>
+                          <td className="py-3 text-right text-pink-300">
+                            {formatNumber(post.likes)}
+                          </td>
+                          <td className="py-3 text-right text-purple-300">
+                            {formatNumber(post.comments)}
+                          </td>
+                          <td className="py-3 text-right text-amber-300">
+                            {formatNumber(post.shares)}
+                          </td>
+                          <td className="py-3 text-right font-semibold text-white">
+                            {formatNumber(post.totalInteractions)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </section>
           </>
         )}
