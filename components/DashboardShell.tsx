@@ -60,7 +60,12 @@ export default function DashboardShell() {
   const [platform, setPlatform] = useState<Platform>("instagram");
 
   return (
-    <div className="min-h-screen bg-[#050507] text-neutral-100 antialiased">
+    <div
+      className="min-h-screen bg-[#050507] text-neutral-100 antialiased"
+      style={{
+        cursor: `url('/cursors/${platform}-cursor.png') 12 12, auto`,
+      }}
+    >
       {/* Dedicated Top Platform Dock */}
       <div className="relative z-10 mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-6">
         <nav className="flex flex-col gap-2.5 rounded-2xl border border-white/[0.08] bg-[#101014]/90 p-2.5 backdrop-blur-xl sm:flex-row sm:items-stretch">
@@ -72,7 +77,7 @@ export default function DashboardShell() {
                   key={p.id}
                   type="button"
                   onClick={() => setPlatform(p.id)}
-                  className={`group flex w-full items-center justify-center gap-3 rounded-xl border px-3 py-2 text-left transition-all duration-200 ${
+                  className={`group flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border px-3 py-2 text-left transition-all duration-200 ${
                     isActive
                       ? `${p.activeBorder} ${p.activeGlow} ${p.activeBg} text-white`
                       : "border-transparent bg-transparent text-neutral-400 opacity-75 hover:bg-white/[0.04] hover:text-white hover:opacity-100"
