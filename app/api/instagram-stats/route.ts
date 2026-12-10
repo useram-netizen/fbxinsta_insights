@@ -34,10 +34,17 @@ export async function GET(request: NextRequest) {
       profileId,
     });
 
-    return NextResponse.json({
-      ok: true,
-      ...data,
-    });
+    return NextResponse.json(
+      {
+        ok: true,
+        ...data,
+      },
+      {
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+        },
+      }
+    );
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to fetch Instagram statistics.";
     return NextResponse.json({ ok: false, error: message }, { status: 500 });
