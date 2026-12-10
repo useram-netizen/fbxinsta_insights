@@ -447,11 +447,7 @@ function SvgDonut({
   );
 }
 
-export default function FacebookDashboard({
-  platformSwitcher,
-}: {
-  platformSwitcher: React.ReactNode;
-}) {
+export default function FacebookDashboard() {
   const [preset, setPreset] = useState<RangePreset>("30");
   const [activeMetric, setActiveMetric] = useState<FbMetricKey>("views");
   const [postFilter, setPostFilter] = useState<string>("ALL");
@@ -508,17 +504,22 @@ export default function FacebookDashboard({
     totals && totals.viewers > 0 ? totals.views / totals.viewers : 0;
 
   return (
-    <div className="min-h-screen bg-[#050507] text-neutral-100 antialiased selection:bg-sky-500/30">
+    <div className="text-neutral-100 antialiased selection:bg-sky-500/30">
       {/* Ambient Facebook Blue Aura */}
       <div className="pointer-events-none fixed inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_at_top,_rgba(24,119,242,0.18),_rgba(0,163,255,0.07)_45%,_transparent_75%)]" />
 
-      <div className="relative mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
+      <div className="relative mx-auto max-w-6xl space-y-5 px-4 pb-6 pt-4 sm:px-6">
         {/* Header Bar */}
         <header className="flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#101014]/90 p-4 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3.5">
             <div className="rounded-full bg-gradient-to-tr from-[#1877F2] via-[#00A3FF] to-[#38BDF8] p-[2.5px] shadow-[0_0_24px_rgba(24,119,242,0.35)]">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#050507] text-sm font-bold text-sky-400">
-                FB
+              <div className="rounded-full bg-[#050507] p-[2px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/icons/facebook-3d.jpg"
+                  alt="FB"
+                  className="h-12 w-12 rounded-full object-cover"
+                />
               </div>
             </div>
 
@@ -540,8 +541,6 @@ export default function FacebookDashboard({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {platformSwitcher}
-
             <div className="inline-flex rounded-xl border border-white/[0.08] bg-black/80 p-1">
               {(["7", "14", "30"] as RangePreset[]).map((p) => (
                 <button
@@ -600,8 +599,16 @@ export default function FacebookDashboard({
             <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1877F2]/35 via-[#00A3FF]/30 to-[#38BDF8]/25 p-[1px]">
               <div className="grid grid-cols-1 gap-5 rounded-[23px] bg-[#0D0D12] p-5 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-6 space-y-3">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1 text-[11px] font-medium text-sky-300">
-                    Facebook Performance Pulse
+                  <div className="flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/icons/facebook-3d.jpg"
+                      alt="Facebook 3D"
+                      className="h-11 w-11 rounded-2xl border border-sky-500/30 object-cover shadow-[0_0_20px_rgba(24,119,242,0.28)]"
+                    />
+                    <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1 text-[11px] font-medium text-sky-300">
+                      Facebook Performance Pulse
+                    </div>
                   </div>
                   <div className="flex flex-wrap items-baseline gap-3">
                     <span className="text-4xl font-bold tracking-tight tabular-nums text-white sm:text-5xl">

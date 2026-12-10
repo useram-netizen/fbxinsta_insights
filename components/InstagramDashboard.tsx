@@ -452,11 +452,7 @@ function MetricIcon({ type }: { type: "eye" | "radar" | "users" | "heart" | "gri
   }
 }
 
-export default function InstagramDashboard({
-  platformSwitcher,
-}: {
-  platformSwitcher?: React.ReactNode;
-}) {
+export default function InstagramDashboard() {
   const searchParams = useSearchParams();
   const initialLocationId = searchParams.get("locationId") || undefined;
 
@@ -659,11 +655,11 @@ export default function InstagramDashboard({
   }, [ageEntries]);
 
   return (
-    <div className="min-h-screen bg-[#050507] text-neutral-100 antialiased selection:bg-pink-500/30">
+    <div className="text-neutral-100 antialiased selection:bg-pink-500/30">
       {/* Ambient Instagram Mesh Glow */}
       <div className="pointer-events-none fixed inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_at_top,_rgba(221,42,123,0.16),_rgba(129,52,175,0.08)_45%,_transparent_75%)]" />
 
-      <div className="relative mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
+      <div className="relative mx-auto max-w-6xl space-y-5 px-4 pb-6 pt-4 sm:px-6">
         {/* Top Profile & Controls Bar */}
         <header className="flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#101014]/90 p-4 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3.5">
@@ -703,7 +699,6 @@ export default function InstagramDashboard({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {platformSwitcher}
             {data && data.accounts.length > 1 && (
               <select
                 value={selectedProfileId || data.account.profileId}
@@ -801,8 +796,16 @@ export default function InstagramDashboard({
             <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#F58529]/30 via-[#DD2A7B]/30 to-[#8134AF]/30 p-[1px]">
               <div className="grid grid-cols-1 gap-5 rounded-[23px] bg-[#0D0D12] p-5 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-6 space-y-3">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-pink-500/25 bg-pink-500/10 px-3 py-1 text-[11px] font-medium text-pink-300">
-                    Instagram Performance Pulse
+                  <div className="flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/icons/instagram-3d.jpg"
+                      alt="Instagram 3D"
+                      className="h-11 w-11 rounded-2xl border border-pink-500/30 object-cover shadow-[0_0_20px_rgba(221,42,123,0.28)]"
+                    />
+                    <div className="inline-flex items-center gap-2 rounded-full border border-pink-500/25 bg-pink-500/10 px-3 py-1 text-[11px] font-medium text-pink-300">
+                      Instagram Performance Pulse
+                    </div>
                   </div>
                   <div className="flex flex-wrap items-baseline gap-3">
                     <span className="text-4xl font-bold tracking-tight tabular-nums text-white sm:text-5xl">

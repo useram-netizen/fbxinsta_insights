@@ -395,11 +395,7 @@ function SvgDonut({
   );
 }
 
-export default function YouTubeDashboard({
-  platformSwitcher,
-}: {
-  platformSwitcher?: React.ReactNode;
-}) {
+export default function YouTubeDashboard() {
   const searchParams = useSearchParams();
   const initialLocationId = searchParams.get("locationId") || undefined;
 
@@ -543,27 +539,21 @@ export default function YouTubeDashboard({
   }, [stats]);
 
   return (
-    <div className="min-h-screen bg-[#050507] text-neutral-100 antialiased selection:bg-red-500/30">
+    <div className="text-neutral-100 antialiased selection:bg-red-500/30">
       {/* Ambient YouTube Crimson Aura */}
       <div className="pointer-events-none fixed inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_at_top,_rgba(255,0,0,0.16),_rgba(255,78,69,0.06)_45%,_transparent_75%)]" />
 
-      <div className="relative mx-auto max-w-6xl space-y-5 p-4 sm:p-6">
+      <div className="relative mx-auto max-w-6xl space-y-5 px-4 pb-6 pt-4 sm:px-6">
         <header className="flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#101014]/90 p-4 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3.5">
             <div className="rounded-full bg-gradient-to-tr from-[#FF0000] to-[#FF4E45] p-[2.5px] shadow-[0_0_24px_rgba(255,0,0,0.3)]">
               <div className="rounded-full bg-[#050507] p-[2px]">
-                {data?.account?.avatar ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={data.account.avatar}
-                    alt={data.account.name}
-                    className="h-12 w-12 rounded-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-900 text-xs font-bold text-red-500">
-                    YT
-                  </div>
-                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/icons/youtube-3d.jpg"
+                  alt="YT"
+                  className="h-12 w-12 rounded-full object-cover"
+                />
               </div>
             </div>
 
@@ -586,8 +576,6 @@ export default function YouTubeDashboard({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {platformSwitcher}
-
             <div className="inline-flex rounded-xl border border-white/[0.08] bg-black/80 p-1">
               {(["7", "14", "30"] as RangePreset[]).map((p) => (
                 <button
@@ -658,8 +646,16 @@ export default function YouTubeDashboard({
             <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#FF0000]/35 via-[#FF4E45]/25 to-[#FB7185]/20 p-[1px]">
               <div className="grid grid-cols-1 gap-5 rounded-[23px] bg-[#0D0D12] p-5 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-6 space-y-3">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-red-500/25 bg-red-500/10 px-3 py-1 text-[11px] font-medium text-red-300">
-                    YouTube Channel Pulse
+                  <div className="flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/icons/youtube-3d.jpg"
+                      alt="YouTube 3D"
+                      className="h-11 w-11 rounded-2xl border border-red-500/30 object-cover shadow-[0_0_20px_rgba(255,0,0,0.28)]"
+                    />
+                    <div className="inline-flex items-center gap-2 rounded-full border border-red-500/25 bg-red-500/10 px-3 py-1 text-[11px] font-medium text-red-300">
+                      YouTube Channel Pulse
+                    </div>
                   </div>
                   <div className="flex flex-wrap items-baseline gap-3">
                     <span className="text-4xl font-bold tracking-tight tabular-nums text-white sm:text-5xl">
