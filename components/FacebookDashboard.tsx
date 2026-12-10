@@ -268,7 +268,7 @@ function FbAreaChart({
   const labelStep = Math.max(1, Math.ceil(points.length / 7));
 
   return (
-    <div className="relative w-full select-none">
+    <div className="relative w-full cursor-pointer select-none">
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="h-64 w-full overflow-visible"
@@ -721,7 +721,7 @@ export default function FacebookDashboard() {
 
             {/* Daily Trend Chart + Interaction Mix Donut */}
             <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-              <div className="lg:col-span-2 rounded-2xl border border-white/[0.08] bg-[#101014] p-5">
+              <div className="lg:col-span-2 cursor-pointer rounded-2xl border border-white/[0.08] bg-[#101014] p-5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <h2 className="text-sm font-semibold text-white">

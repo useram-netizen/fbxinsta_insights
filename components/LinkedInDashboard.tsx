@@ -225,7 +225,7 @@ function LiAreaChart({
   const step = Math.max(1, Math.ceil(points.length / 7));
 
   return (
-    <div className="relative w-full select-none">
+    <div className="relative w-full cursor-pointer select-none">
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="h-64 w-full overflow-visible"
@@ -642,7 +642,7 @@ export default function LinkedInDashboard() {
             </section>
 
             {/* Daily Performance Trajectory */}
-            <section className="rounded-2xl border border-white/[0.08] bg-[#101014] p-5">
+            <section className="cursor-pointer rounded-2xl border border-white/[0.08] bg-[#101014] p-5">
               <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="text-sm font-semibold text-white">

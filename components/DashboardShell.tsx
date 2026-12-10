@@ -63,7 +63,7 @@ export default function DashboardShell() {
     <div
       className="min-h-screen bg-[#050507] text-neutral-100 antialiased"
       style={{
-        cursor: `url('/cursors/${platform}-cursor.png') 12 12, auto`,
+        cursor: `url('/cursors/${platform}-cursor.png') 6 6, auto`,
       }}
     >
       {/* Dedicated Top Platform Dock */}
