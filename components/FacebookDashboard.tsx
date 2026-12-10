@@ -84,7 +84,7 @@ interface FbApiResponse {
 }
 
 type FbMetricKey = "views" | "viewers" | "impressions" | "interactions" | "netFollows";
-type RangePreset = "7" | "14" | "30" | "custom";
+type RangePreset = "7" | "14" | "30";
 
 function formatNumber(val: number | undefined | null): string {
   if (val === undefined || val === null || Number.isNaN(val)) return "0";
@@ -453,8 +453,6 @@ export default function FacebookDashboard({
   platformSwitcher: React.ReactNode;
 }) {
   const [preset, setPreset] = useState<RangePreset>("30");
-  const [customStart, setCustomStart] = useState<string>("2026-11-11");
-  const [customEnd, setCustomEnd] = useState<string>("2026-12-09");
   const [activeMetric, setActiveMetric] = useState<FbMetricKey>("views");
   const [postFilter, setPostFilter] = useState<string>("ALL");
 
@@ -467,12 +465,7 @@ export default function FacebookDashboard({
     setError(null);
     try {
       const qs = new URLSearchParams();
-      if (preset === "custom") {
-        qs.set("startDate", customStart);
-        qs.set("endDate", customEnd);
-      } else {
-        qs.set("days", preset);
-      }
+      qs.set("days", preset);
 
       const res = await fetch(`/api/facebook-stats?${qs.toString()}`, {
         cache: "no-store",
@@ -487,13 +480,11 @@ export default function FacebookDashboard({
     } finally {
       setLoading(false);
     }
-  }, [preset, customStart, customEnd]);
+  }, [preset]);
 
   useEffect(() => {
-    if (preset !== "custom") {
-      loadStats();
-    }
-  }, [preset, loadStats]);
+    loadStats();
+  }, [loadStats]);
 
   const peakDay = useMemo(() => {
     if (!data?.dailySeries?.length) return null;
@@ -552,7 +543,7 @@ export default function FacebookDashboard({
             {platformSwitcher}
 
             <div className="inline-flex rounded-xl border border-white/[0.08] bg-black/80 p-1">
-              {(["7", "14", "30", "custom"] as RangePreset[]).map((p) => (
+              {(["7", "14", "30"] as RangePreset[]).map((p) => (
                 <button
                   key={p}
                   type="button"
@@ -563,35 +554,10 @@ export default function FacebookDashboard({
                       : "text-neutral-400 hover:text-white"
                   }`}
                 >
-                  {p === "custom" ? "Custom" : `${p}D`}
+                  {p}D
                 </button>
               ))}
             </div>
-
-            {preset === "custom" && (
-              <div className="flex items-center gap-1.5">
-                <input
-                  type="date"
-                  value={customStart}
-                  onChange={(e) => setCustomStart(e.target.value)}
-                  className="rounded-lg border border-white/10 bg-[#18181F] px-2 py-1 text-xs text-neutral-200"
-                />
-                <span className="text-xs text-neutral-500">–</span>
-                <input
-                  type="date"
-                  value={customEnd}
-                  onChange={(e) => setCustomEnd(e.target.value)}
-                  className="rounded-lg border border-white/10 bg-[#18181F] px-2 py-1 text-xs text-neutral-200"
-                />
-                <button
-                  type="button"
-                  onClick={loadStats}
-                  className="rounded-lg bg-[#1877F2] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#1465d0]"
-                >
-                  Apply
-                </button>
-              </div>
-            )}
 
             <button
               type="button"

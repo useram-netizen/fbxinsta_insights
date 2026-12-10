@@ -16,7 +16,7 @@ interface ApiResponse {
 }
 
 type MetricKey = "impressions" | "followers" | "likes" | "comments" | "posts";
-type RangePreset = "7" | "14" | "30" | "custom";
+type RangePreset = "7" | "14" | "30";
 
 function formatNumber(val: number | undefined | null): string {
   if (val === undefined || val === null || Number.isNaN(val)) return "0";
@@ -460,13 +460,6 @@ export default function InstagramDashboard({
   const initialLocationId = searchParams.get("locationId") || undefined;
 
   const [preset, setPreset] = useState<RangePreset>("30");
-  const [customStart, setCustomStart] = useState<string>(() => {
-    const d = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-    return d.toISOString().slice(0, 10);
-  });
-  const [customEnd, setCustomEnd] = useState<string>(() =>
-    new Date().toISOString().slice(0, 10)
-  );
   const [selectedProfileId, setSelectedProfileId] = useState<string>("");
   const [activeMetric, setActiveMetric] = useState<MetricKey>("impressions");
   const [showRawJson, setShowRawJson] = useState<boolean>(false);
@@ -482,13 +475,7 @@ export default function InstagramDashboard({
       const qs = new URLSearchParams();
       if (initialLocationId) qs.set("locationId", initialLocationId);
       if (selectedProfileId) qs.set("profileId", selectedProfileId);
-
-      if (preset === "custom") {
-        qs.set("startDate", customStart);
-        qs.set("endDate", customEnd);
-      } else {
-        qs.set("days", preset);
-      }
+      qs.set("days", preset);
 
       const res = await fetch(`/api/instagram-stats?${qs.toString()}`, {
         cache: "no-store",
@@ -503,13 +490,11 @@ export default function InstagramDashboard({
     } finally {
       setLoading(false);
     }
-  }, [initialLocationId, selectedProfileId, preset, customStart, customEnd]);
+  }, [initialLocationId, selectedProfileId, preset]);
 
   useEffect(() => {
-    if (preset !== "custom") {
-      loadStats();
-    }
-  }, [preset, selectedProfileId, loadStats]);
+    loadStats();
+  }, [loadStats]);
 
   const stats = data?.stats;
 
@@ -733,7 +718,7 @@ export default function InstagramDashboard({
             )}
 
             <div className="inline-flex rounded-xl border border-white/[0.08] bg-black/80 p-1">
-              {(["7", "14", "30", "custom"] as RangePreset[]).map((p) => (
+              {(["7", "14", "30"] as RangePreset[]).map((p) => (
                 <button
                   key={p}
                   type="button"
@@ -744,35 +729,10 @@ export default function InstagramDashboard({
                       : "text-neutral-400 hover:text-white"
                   }`}
                 >
-                  {p === "custom" ? "Custom" : `${p}D`}
+                  {p}D
                 </button>
               ))}
             </div>
-
-            {preset === "custom" && (
-              <div className="flex items-center gap-1.5">
-                <input
-                  type="date"
-                  value={customStart}
-                  onChange={(e) => setCustomStart(e.target.value)}
-                  className="rounded-lg border border-white/10 bg-[#18181F] px-2 py-1 text-xs text-neutral-200"
-                />
-                <span className="text-xs text-neutral-500">–</span>
-                <input
-                  type="date"
-                  value={customEnd}
-                  onChange={(e) => setCustomEnd(e.target.value)}
-                  className="rounded-lg border border-white/10 bg-[#18181F] px-2 py-1 text-xs text-neutral-200"
-                />
-                <button
-                  type="button"
-                  onClick={loadStats}
-                  className="rounded-lg bg-[#DD2A7B] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#c5226c]"
-                >
-                  Apply
-                </button>
-              </div>
-            )}
 
             <button
               type="button"
