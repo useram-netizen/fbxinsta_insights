@@ -640,15 +640,6 @@ export default function InstagramDashboard() {
     }));
   }, [stats]);
 
-  const genderEntries = useMemo(() => {
-    const genderObj = stats?.demographics?.gender?.totals || {};
-    return [
-      { key: "male", label: "Male", color: "#38BDF8", dot: "bg-sky-400", data: genderObj.male },
-      { key: "female", label: "Female", color: "#EC4899", dot: "bg-pink-500", data: genderObj.female },
-      { key: "unknown", label: "Unknown", color: "#52525B", dot: "bg-zinc-500", data: genderObj.unknown },
-    ].filter((g) => g.data);
-  }, [stats]);
-
   const topAgeBucket = useMemo(() => {
     if (!ageEntries.length) return null;
     const best = ageEntries.reduce((b, cur) => (cur.count > b.count ? cur : b));
@@ -1051,133 +1042,53 @@ export default function InstagramDashboard() {
               </div>
             </section>
 
-            {/* Visual Weekly Velocity + Demographics */}
-            <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-              {/* Visual Weekly Velocity */}
-              <div className="rounded-2xl border border-white/[0.08] bg-[#101014] p-5">
-                <h2 className="text-sm font-semibold text-white">Weekly Velocity</h2>
-                <p className="text-xs text-neutral-400">Impressions & follower momentum</p>
-
-                <div className="mt-4 space-y-3">
-                  {weeklyRows.map((row) => (
-                    <div
-                      key={row.label}
-                      className={`rounded-xl border p-3 transition ${
-                        row.isPeak
-                          ? "border-pink-500/35 bg-pink-500/[0.06]"
-                          : "border-white/[0.06] bg-black/40"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="flex items-center gap-1.5 font-medium text-neutral-200">
-                          {row.label}
-                          {row.isPeak && (
-                            <span className="rounded-full bg-pink-500/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-pink-300">
-                              Peak
-                            </span>
-                          )}
-                        </span>
-                        <span className="font-bold tabular-nums text-white">
-                          {formatNumber(row.impressions)}{" "}
-                          <span className="font-normal text-neutral-500">views</span>
-                        </span>
-                      </div>
-
-                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
-                        <div
-                          style={{ width: `${row.impPct}%` }}
-                          className="h-full rounded-full bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF]"
-                        />
-                      </div>
-
-                      <div className="mt-2 flex items-center justify-between text-[11px] tabular-nums text-neutral-400">
-                        <span className="text-emerald-400">+{row.followers} followers</span>
-                        <span>{row.likes} likes · {row.posts} posts</span>
-                      </div>
-                    </div>
-                  ))}
+            {/* Visual Weekly Velocity (Full Width Grid) */}
+            <section className="rounded-2xl border border-white/[0.08] bg-[#101014] p-5">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h2 className="text-sm font-semibold text-white">Weekly Velocity</h2>
+                  <p className="text-xs text-neutral-400">Impressions &amp; follower momentum</p>
                 </div>
               </div>
 
-              {/* Gender Donut */}
-              <div className="rounded-2xl border border-white/[0.08] bg-[#101014] p-5">
-                <h2 className="text-sm font-semibold text-white">Audience Gender</h2>
-                <p className="text-xs text-neutral-400">Follower demographic split</p>
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {weeklyRows.map((row) => (
+                  <div
+                    key={row.label}
+                    className={`rounded-xl border p-3.5 transition ${
+                      row.isPeak
+                        ? "border-pink-500/35 bg-pink-500/[0.06]"
+                        : "border-white/[0.06] bg-black/40"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="flex items-center gap-1.5 font-medium text-neutral-200">
+                        {row.label}
+                        {row.isPeak && (
+                          <span className="rounded-full bg-pink-500/20 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-pink-300">
+                            Peak
+                          </span>
+                        )}
+                      </span>
+                      <span className="font-bold tabular-nums text-white">
+                        {formatNumber(row.impressions)}{" "}
+                        <span className="font-normal text-neutral-500">views</span>
+                      </span>
+                    </div>
 
-                {genderEntries.length === 0 ? (
-                  <p className="mt-6 text-xs text-neutral-500">No gender data available.</p>
-                ) : (
-                  <div className="mt-6 flex flex-col items-center gap-6">
-                    <SvgDonut
-                      centerValue={formatNumber(
-                        genderEntries.reduce((s, g) => s + (g.data?.total || 0), 0)
-                      )}
-                      centerLabel="Sample"
-                      segments={genderEntries.map((g) => ({
-                        label: g.label,
-                        value: g.data?.total || 0,
-                        color: g.color,
-                      }))}
-                    />
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                      <div
+                        style={{ width: `${row.impPct}%` }}
+                        className="h-full rounded-full bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF]"
+                      />
+                    </div>
 
-                    <div className="grid w-full grid-cols-3 gap-2">
-                      {genderEntries.map((g) => (
-                        <div
-                          key={g.key}
-                          className="rounded-xl border border-white/[0.06] bg-black/60 p-3 text-center"
-                        >
-                          <div className="flex items-center justify-center gap-1 text-[11px] text-neutral-400">
-                            <span className={`h-2 w-2 rounded-full ${g.dot}`} />
-                            {g.label}
-                          </div>
-                          <div className="mt-1 text-base font-bold tabular-nums text-white">
-                            {(g.data?.percentage || 0).toFixed(1)}%
-                          </div>
-                          <div className="text-[10px] tabular-nums text-neutral-500">
-                            {formatNumber(g.data?.total)}
-                          </div>
-                        </div>
-                      ))}
+                    <div className="mt-2 flex items-center justify-between text-[11px] tabular-nums text-neutral-400">
+                      <span className="text-emerald-400">+{row.followers} followers</span>
+                      <span>{row.likes} likes · {row.posts} posts</span>
                     </div>
                   </div>
-                )}
-              </div>
-
-              {/* Age Distribution */}
-              <div className="rounded-2xl border border-white/[0.08] bg-[#101014] p-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h2 className="text-sm font-semibold text-white">Audience Age</h2>
-                    <p className="text-xs text-neutral-400">Age bracket distribution</p>
-                  </div>
-                  {topAgeBucket && (
-                    <span className="rounded-full border border-pink-500/25 bg-pink-500/10 px-2.5 py-0.5 text-[11px] font-medium text-pink-300">
-                      Top: {topAgeBucket.label}
-                    </span>
-                  )}
-                </div>
-
-                {ageEntries.length === 0 ? (
-                  <p className="mt-6 text-xs text-neutral-500">No age data available.</p>
-                ) : (
-                  <div className="mt-5 space-y-3">
-                    {ageEntries.map((age) => (
-                      <div key={age.label} className="flex items-center gap-3 text-xs">
-                        <span className="w-11 font-medium text-neutral-400">{age.label}</span>
-                        <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
-                          <div
-                            style={{ width: `${age.barPct}%` }}
-                            className="h-full rounded-full bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF]"
-                          />
-                        </div>
-                        <span className="w-20 text-right tabular-nums text-neutral-300">
-                          <strong className="text-white">{formatNumber(age.count)}</strong>{" "}
-                          <span className="text-neutral-500">({age.pct.toFixed(0)}%)</span>
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                ))}
               </div>
             </section>
 
