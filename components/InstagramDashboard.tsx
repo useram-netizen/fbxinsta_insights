@@ -651,7 +651,8 @@ export default function InstagramDashboard() {
 
   const topAgeBucket = useMemo(() => {
     if (!ageEntries.length) return null;
-    return ageEntries.reduce((best, cur) => (cur.count > best.count ? cur : best));
+    const best = ageEntries.reduce((b, cur) => (cur.count > b.count ? cur : b));
+    return best.count > 0 ? best : null;
   }, [ageEntries]);
 
   return (
